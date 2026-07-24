@@ -8,10 +8,10 @@ const router = Router();
 
 router.get(
   "/primality_testing/",
-  async (request: Request<{}, any, any, INumber>, response: Response) => {
+  async (request: Request<{}, any, any, Partial<INumber>>, response: Response) => {
     const { number } = request.query;
 
-    if (!validate(number)) {
+    if (number === undefined || !validate(number)) {
       response.status(400).json("Please enter a positive integer!");
       return;
     }
